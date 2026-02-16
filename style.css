@@ -1,0 +1,334 @@
+/* === Enhanced Realistic Dark Cosmic Theme === */
+:root {
+  /* Your original colors enhanced */
+  --event-horizon: rgba(255, 107, 53, 0.3);
+  --singularity-shadow: rgba(0, 0, 0, 1);
+  --nebula-dust: rgba(255, 140, 66, 0.15);
+  
+  /* Modern additions */
+  --glass-primary: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-glow: 0 0 20px rgba(255, 107, 53, 0.4);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  /* Enhanced realistic space background */
+  background: 
+    radial-gradient(ellipse at top left, rgba(15, 15, 35, 0.8), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(255, 107, 53, 0.08), transparent 40%),
+    radial-gradient(circle at center, #0a0402 0%, #020101 100%);
+  color: #f0f0f0;
+  font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+  font-feature-settings: "liga" 1, "kern" 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* === Enhanced Interactive Nebula Canvas === */
+#nebula-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  filter: blur(15px) saturate(150%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0.6; /* More subtle */
+}
+
+/* === Improved Parallax Stars === */
+#stars, #stars2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: transparent;
+  z-index: -1;
+  will-change: transform; /* Performance boost */
+}
+
+#stars {
+  width: 1px;
+  height: 1px;
+  /* More realistic star distribution */
+  box-shadow: 
+    200px 300px rgba(255,255,255,0.9), 
+    800px 400px rgba(255,255,255,0.7), 
+    1200px 100px rgba(255,255,255,0.8), 
+    1500px 900px rgba(255,255,255,0.6), 
+    400px 800px rgba(255,255,255,0.9),
+    600px 200px rgba(255,255,255,0.5),
+    1000px 700px rgba(255,255,255,0.8),
+    300px 600px rgba(255,255,255,0.7);
+  animation: starMove 200s linear infinite;
+}
+
+#stars2 {
+  width: 2px;
+  height: 2px;
+  /* Enhanced colored stars */
+  box-shadow: 
+    500px 100px rgba(255,255,255,0.5), 
+    1000px 600px rgba(255, 140, 66, 0.8),
+    750px 350px rgba(255, 107, 53, 0.6),
+    1300px 800px rgba(255,255,255,0.4);
+  animation: starMove 120s linear infinite;
+}
+
+@keyframes starMove {
+  from { transform: translateY(0) translateZ(0); }
+  to { transform: translateY(-2000px) translateZ(0); }
+}
+
+/* === Enhanced Black Hole Core === */
+.black-hole-core {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 450px;
+  height: 450px;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(10, 10, 10, 0.8) 0%, #000 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  /* More realistic layered glow */
+  box-shadow: 
+    0 0 40px 10px rgba(0, 0, 0, 0.9),
+    0 0 80px 20px rgba(255, 107, 53, 0.3),
+    0 0 120px 40px rgba(255, 140, 66, 0.15),
+    0 0 200px 80px rgba(255, 69, 0, 0.05);
+  z-index: -2;
+  animation: singularity-pulse 8s ease-in-out infinite alternate;
+}
+
+/* Enhanced Accretion Disk */
+.accretion-disk {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 850px;
+  height: 250px;
+  background: 
+    conic-gradient(from 0deg, 
+      rgba(255, 107, 53, 0.1) 0deg,
+      rgba(255, 140, 66, 0.2) 90deg,
+      rgba(255, 69, 0, 0.1) 180deg,
+      transparent 270deg);
+  border: 2px solid rgba(255, 140, 66, 0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(75deg);
+  box-shadow: 
+    0 0 100px rgba(255, 107, 53, 0.2),
+    inset 0 0 80px rgba(255, 140, 66, 0.1),
+    0 0 200px rgba(255, 69, 0, 0.1);
+  z-index: -1;
+  animation: disk-rotate 25s linear infinite;
+}
+
+@keyframes disk-rotate {
+  from { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg); }
+}
+
+@keyframes singularity-pulse {
+  0% { 
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.8;
+    filter: brightness(0.9);
+  }
+  100% { 
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+}
+
+/* === Modern Glassmorphism HUD Panels === */
+.glass-card {
+  background: var(--glass-primary);
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 107, 53, 0.05);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 107, 53, 0.1),
+    transparent
+  );
+  transition: left 0.6s;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 107, 53, 0.3);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 107, 53, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 30px rgba(255, 107, 53, 0.1);
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+/* === Enhanced Profile & Text === */
+.profile-image {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 107, 53, 0.8);
+  box-shadow: 
+    0 0 0 4px rgba(255, 107, 53, 0.1),
+    0 8px 32px rgba(255, 107, 53, 0.3),
+    0 0 60px rgba(255, 69, 0, 0.2);
+  transition: var(--transition-smooth);
+  object-fit: cover;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 107, 53, 1);
+  box-shadow: 
+    0 0 0 4px rgba(255, 107, 53, 0.2),
+    0 16px 48px rgba(255, 107, 53, 0.4),
+    0 0 80px rgba(255, 69, 0, 0.3);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #e8e8e8 30%,
+    rgba(255, 107, 53, 0.9) 70%,
+    rgba(255, 140, 66, 1) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(255, 107, 53, 0.3));
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* === Additional Modern Enhancements === */
+.subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  margin-top: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+.system-overview {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: rgba(255, 140, 66, 0.8);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* === Responsive Improvements === */
+@media (max-width: 768px) {
+  .black-hole-core {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .accretion-disk {
+    width: 600px;
+    height: 180px;
+  }
+  
+  .profile-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .glass-card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+/* === Performance Optimizations === */
+@media (prefers-reduced-motion: reduce) {
+  .black-hole-core,
+  .accretion-disk,
+  #stars,
+  #stars2 {
+    animation: none;
+  }
+}
+/* ================= CERTIFICATES ================= */
+
+.certificate-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.certificate-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.certificate-card:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.certificate-card:hover {
+  border-color: rgba(255, 107, 53, 0.6);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(255, 107, 53, 0.2);
+  transform: translateY(-6px);
+}
+
+.certificate-info {
+  padding: 1rem;
+}
+
+.certificate-info h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.3rem;
+}
+
+.certificate-info p {
+  font-size: 0.85rem;
+  color: rgba(255, 140, 66, 0.85);
+  font-family: 'Space Grotesk', monospace;
+}

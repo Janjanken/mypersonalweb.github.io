@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warren L. Bercasio | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#020101] overflow-x-hidden">
+
+    <canvas id="nebula-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <div class="stars-container">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+    </div>
+
+    <div class="corona-flames"></div>
+    <div class="black-hole-core"></div>
+
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <span class="text-orange-500 font-bold tracking-tighter text-xl">W.B</span>
+            <div class="hidden md:flex space-x-8">
+                <a href="#landing" class="text-sm uppercase tracking-widest hover:text-orange-500 transition-colors">Home</a>
+                <a href="#about" class="text-sm uppercase tracking-widest hover:text-orange-500 transition-colors">About</a>
+                <a href="#certificates" class="text-sm uppercase tracking-widest hover:text-orange-500 transition-colors">Certificates</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="landing" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="z-10 flex flex-col items-center text-center">
+            <div class="profile-container mb-8">
+                <img src="Profile.jpg.png" alt="Warren Profile" class="profile-image">
+            </div>
+            <h1 class="text-6xl md:text-8xl font-bold mb-2 tracking-widest uppercase italic text-white">
+                WARREN
+            </h1>
+            <div class="h-1 w-24 bg-orange-600 mb-6"></div>
+            <p class="text-orange-400 font-mono text-xs md:text-sm tracking-[0.5em] uppercase opacity-90">
+                Front-End Developer // UI Designer
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-5xl mx-auto p-6 relative z-10">
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-24">
+        <div class="glass-card p-10 rounded-3xl border border-white/10 hover:border-orange-500/30 transition-all duration-700">
+            <h2 class="text-orange-500 font-mono text-sm mb-4 tracking-widest">
+                01. SYSTEM_OVERVIEW
+            </h2>
+            <p class="text-gray-200 text-2xl md:text-3xl font-light leading-relaxed">
+                Navigating the intersection of 
+                <span class="text-white font-semibold">design and code</span>. 
+                I build high-fidelity digital environments fueled by cosmic heat.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= CERTIFICATES ================= -->
+    <section id="certificates" class="py-24">
+        <div class="glass-card p-10 rounded-3xl border border-white/10 hover:border-orange-500/30 transition-all duration-700">
+
+            <h2 class="text-orange-500 font-mono text-sm mb-4 tracking-widest">
+                02. VERIFIED_CREDENTIALS
+            </h2>
+
+            <p class="text-gray-200 text-2xl md:text-3xl font-light mb-12 leading-relaxed">
+                Recognized certifications validating expertise in 
+                <span class="text-white font-semibold">development and interface engineering</span>.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Certificate 1 -->
+                <div class="certificate-card">
+                    <img src="certificate1.jpg" alt="Front-End Certificate">
+                    <div class="certificate-info">
+                        <h4>Front-End Development</h4>
+                        <p>Issued 2025</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="certificate-card">
+                    <img src="certificate2.jpg" alt="UI UX Certificate">
+                    <div class="certificate-info">
+                        <h4>UI/UX Design Mastery</h4>
+                        <p>Issued 2024</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 3 -->
+                <div class="certificate-card">
+                    <img src="certificate3.jpg" alt="JavaScript Certificate">
+                    <div class="certificate-info">
+                        <h4>Advanced JavaScript</h4>
+                        <p>Issued 2024</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+    <svg style="position: absolute; width: 0; height: 0;">
+        <filter id="flame-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="1">
+                <animate attributeName="baseFrequency" dur="10s" values="0.03;0.05;0.03" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale="80" />
+        </filter>
+    </svg>
+
+    <script>
+        const canvas = document.getElementById('nebula-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const mouse = { x: null, y: null };
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+            for (let i = 0; i < 2; i++) { particles.push(new Particle()); }
+        });
+
+        class Particle {
+            constructor() {
+                this.x = mouse.x || Math.random() * canvas.width;
+                this.y = mouse.y || Math.random() * canvas.height;
+                this.size = Math.random() * 10 + 2;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.speedY = (Math.random() - 0.5) * 2;
+                // Flame colors for nebula
+                const colors = ['#ff4500', '#ff8c00', '#ffd700', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = 0.7;
+            }
+            update() {
+                const centerX = canvas.width / 2;
+                const centerY = canvas.height / 2;
+                const dx = centerX - this.x;
+                const dy = centerY - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 500) {
+                    this.speedX += dx * 0.00015; 
+                    this.speedY += dy * 0.00015;
+                }
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.1) this.size -= 0.05;
+                this.opacity -= 0.005;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(2, 1, 1, 0.2)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].opacity <= 0) { particles.splice(i, 1); i--; }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
